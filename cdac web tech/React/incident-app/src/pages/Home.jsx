@@ -2,12 +2,13 @@ import { useEffect } from "react"
 import { useContext } from "react"
 import { TitleContext } from "../App"
 import axios from "axios"
+import api from "./app"
 
 export function Home() {
     const { setTitle, title } = useContext(TitleContext)
     useEffect(function () { // u cannot write async / await in useEffect
         setTitle("Home")
-        axios.get("http://localhost:5000").then(function(res)
+        api.get("/").then(function(res)
     {
         console.log(res.data)
     }

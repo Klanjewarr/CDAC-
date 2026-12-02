@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CDAC Library - Issue Books</title>
+        <meta charset="UTF-8">
+        <style>
+            body { font-family: Arial, sans-serif; background: #f8fafc; padding: 40px; }
+            .container { background: white; padding: 30px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            h2 { color: #1e3a8a; }
+            .book-item { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+            .btn { background: #059669; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; margin-top: 15px; }
+            .btn:hover { background: #047857; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>📖 Select Books to Issue</h2>
+            <p style="color:#64748b;">Select one or more titles from the collection:</p>
+            
+            <!-- Submits to Servlet mapped to /processIssue via POST -->
+            <form action="processIssue" method="post">
+                <div class="book-item">
+                    <label><input type="checkbox" name="books" value="Java: The Complete Reference (Herbert Schildt)"> <b>Java: The Complete Reference</b> (Herbert Schildt)</label>
+                </div>
+                <div class="book-item">
+                    <label><input type="checkbox" name="books" value="Effective Java (Joshua Bloch)"> <b>Effective Java</b> (Joshua Bloch)</label>
+                </div>
+                <div class="book-item">
+                    <label><input type="checkbox" name="books" value="Head First Servlets and JSP (Kathy Sierra)"> <b>Head First Servlets and JSP</b> (Kathy Sierra)</label>
+                </div>
+                <div class="book-item">
+                    <label><input type="checkbox" name="books" value="Clean Code (Robert C. Martin)"> <b>Clean Code</b> (Robert C. Martin)</label>
+                </div>
+                <div class="book-item">
+                    <label><input type="checkbox" name="books" value="Spring in Action (Craig Walls)"> <b>Spring in Action</b> (Craig Walls)</label>
+                </div>
+
+                <p style="margin-top:20px;">
+                    Issue Duration (Days): 
+                    <input type="number" name="days" value="14" min="1" max="30" style="padding:6px; width:70px;">
+                </p>
+
+                <input type="submit" value="Confirm & Generate Issue Slip" class="btn">
+            </form>
+        </div>
+    </body>
+</html>

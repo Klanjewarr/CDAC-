@@ -3,6 +3,7 @@ import { authProcess } from "./redux/AuthSlicer"
 import { useSelector, useDispatch } from "react-redux"
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
+import api from "./app"
 export function LoginView() {
   // const dispatch = useDispatch()
   const [email, setEmail] = useState("")
@@ -17,7 +18,7 @@ export function LoginView() {
   async function handleLogin(e){
      e.preventDefault()
     try{
-    const res=await axios.post("http://localhost:5000/user/auth",{email,password},{withCredentials:true})
+    const res=await api.post("/user/auth",{email,password},{withCredentials:true})
     alert(res.data.msg)
     setisLogin(res.data.auth)
   

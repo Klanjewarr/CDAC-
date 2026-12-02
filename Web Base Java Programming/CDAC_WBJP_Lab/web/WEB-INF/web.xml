@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" 
+         xmlns="https://jakarta.ee/xml/ns/jakartaee" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+
+    <!-- =============================================================== -->
+    <!-- CONTEXT PARAMETERS (Accessible application-wide via ServletContext)-->
+    <!-- =============================================================== -->
+    <context-param>
+        <param-name>Apple</param-name>
+        <param-value>100</param-value>
+    </context-param>
+    <context-param>
+        <param-name>Milk</param-name>
+        <param-value>60</param-value>
+    </context-param>
+    <context-param>
+        <param-name>Rice</param-name>
+        <param-value>80</param-value>
+    </context-param>
+    <context-param>
+        <param-name>Sugar</param-name>
+        <param-value>50</param-value>
+    </context-param>
+    <context-param>
+        <param-name>RatePerUnit</param-name>
+        <param-value>7.50</param-value>
+    </context-param>
+
+    <!-- =============================================================== -->
+    <!-- DAY 01 SERVLETS                                                 -->
+    <!-- =============================================================== -->
+    <servlet>
+        <servlet-name>LifeCycleDemo</servlet-name>
+        <servlet-class>day1.LifeCycleDemo</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LifeCycleDemo</servlet-name>
+        <url-pattern>/LifeCycleDemo</url-pattern>
+    </servlet-mapping>
+
+    <!-- =============================================================== -->
+    <!-- DAY 02 SERVLETS                                                 -->
+    <!-- =============================================================== -->
+    <servlet>
+        <servlet-name>FetchSmallDataFromClient</servlet-name>
+        <servlet-class>day2.FetchSmallDataFromClient</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FetchSmallDataFromClient</servlet-name>
+        <url-pattern>/smalldata</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>FetchLargeDataFromClient</servlet-name>
+        <servlet-class>day2.FetchLargeDataFromClient</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FetchLargeDataFromClient</servlet-name>
+        <url-pattern>/FetchLargeDataFromClient</url-pattern>
+    </servlet-mapping>
+
+    <!-- =============================================================== -->
+    <!-- DAY 04 SESSION SERVLETS (also accessible via @WebServlet)       -->
+    <!-- =============================================================== -->
+    <servlet>
+        <servlet-name>Serv1</servlet-name>
+        <servlet-class>day4.sessionApi.Serv1</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Serv1</servlet-name>
+        <url-pattern>/Serv1</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>Serv2</servlet-name>
+        <servlet-class>day4.sessionApi.Serv2</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Serv2</servlet-name>
+        <url-pattern>/Serv2</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServ</servlet-name>
+        <servlet-class>day4.sessionApi.LogoutServ</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServ</servlet-name>
+        <url-pattern>/LogoutServ</url-pattern>
+    </servlet-mapping>
+
+    <!-- =============================================================== -->
+    <!-- DEFAULT WELCOME LANDING PAGE                                    -->
+    <!-- =============================================================== -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+</web-app>

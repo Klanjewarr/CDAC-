@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    
+    
+    <context-param>
+        <param-name>Apple</param-name>
+        <param-value>100</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>Milk</param-name>
+        <param-value>60</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>Rice</param-name>
+        <param-value>80</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>Sugar</param-name>
+        <param-value>45</param-value>
+    </context-param>
+
+    
+    <servlet>
+        <servlet-name>LifeCycleDemo</servlet-name>
+        <servlet-class>Day01.LifeCycleDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>FetchSmallDataFromClient</servlet-name>
+        <servlet-class>Day02.FetchSmallDataFromClient</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>FetchLargeDataFromClient</servlet-name>
+        <servlet-class>Day02.FetchLargeDataFromClient</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LifeCycleDemo</servlet-name>
+        <url-pattern>/LifeCycle</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>FetchSmallDataFromClient</servlet-name>
+        <url-pattern>/SmallData</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>FetchLargeDataFromClient</servlet-name>
+        <url-pattern>/FetchLargeDataFromClient</url-pattern>
+    </servlet-mapping>
+    <welcome-file-list>
+        <welcome-file>billing.html</welcome-file>
+    </welcome-file-list>
+</web-app>

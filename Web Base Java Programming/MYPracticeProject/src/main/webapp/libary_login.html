@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Library - Member Login</title>
+        <meta charset="UTF-8">
+        <style>
+            body { font-family: Arial, sans-serif; background: #f1f5f9; padding: 50px; }
+            .card { background: white; padding: 30px; border-radius: 8px; max-width: 400px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            h2 { color: #1e3a8a; margin-top: 0; }
+            input[type="text"] { width: 100%; padding: 8px; margin: 8px 0 16px 0; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; }
+            input[type="submit"] { width: 100%; background: #2563eb; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+            input[type="submit"]:hover { background: #1d4ed8; }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h2>📚 Member Login</h2>
+            <!-- Submits to Servlet mapped to /memberLogin via POST -->
+            <form action="memberLogin" method="post">
+                Member ID:
+                <input type="text" name="memberId" placeholder="e.g. CDAC-101" required>
+                
+                Member Name:
+                <input type="text" name="memberName" placeholder="e.g. Rahul Sharma" required>
+                
+                <input type="submit" value="Login to Library">
+            </form>
+        </div>
+    </body>
+</html>

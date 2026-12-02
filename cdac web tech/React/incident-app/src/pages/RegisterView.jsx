@@ -1,5 +1,6 @@
 import axios from "axios"
 import { useState } from "react"
+import api from "./app"
 
 export function RegisterView() {
     const [email, setEmail] = useState("")
@@ -8,7 +9,7 @@ export function RegisterView() {
     async function handleSubmit(event) {
         event.preventDefault()
         try {
-            const res = await axios.post("http://localhost:5000/user", { name, email, password })
+            const res = await api.post("/user", { name, email, password })
             const savedUser = res.data.savedUser
             alert(savedUser.name + " " + res.data.msg)
         }

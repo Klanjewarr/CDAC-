@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Day 02: Client Data Inputs</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>
+            <h2>Day 02: Client-to-Server Data Transfer Demos</h2>
+            <p><a href="index.html">&larr; Back to Lab Portal</a></p>
+        </div>
+        <hr>
+
+        <!-- FORM 1: Single Input via GET -->
+        <div>
+            <h3>Form 1: Single Text Value (FetchSmallDataFromClient)</h3>
+            <p>Submits to: <code>/smalldata</code> via HTTP GET</p>
+            <form method="Get" action="smalldata">
+                User Name: <input type="text" name="nm" placeholder="Enter your name" required>
+                <input type="submit" value="Submit Single Value">
+            </form>
+        </div>
+        <hr>
+
+        <!-- FORM 2: Multi-Valued Checkboxes -->
+        <div>
+            <h3>Form 2: Multi-Valued Checkboxes (FetchMultiValuedData)</h3>
+            <p>Submits to: <code>/FetchMultiValuedData</code> (Uses <code>@WebServlet</code> and <code>getParameterValues</code>)</p>
+            <form method="Get" action="FetchMultiValuedData">
+                <label><input type="checkbox" name="fg" value="Cricket"> Cricket</label><br/>
+                <label><input type="checkbox" name="fg" value="Hockey"> Hockey</label><br/>
+                <label><input type="checkbox" name="fg" value="Football"> Football</label><br/>
+                <label><input type="checkbox" name="fg" value="Volleyball"> Volleyball</label><br/>
+                <label><input type="checkbox" name="fg" value="Tennis"> Tennis</label><br/>
+                <label><input type="checkbox" name="fg" value="Badminton"> Badminton</label><br/><br/>
+                <input type="submit" value="Submit Selected Games">
+            </form>
+        </div>
+        <hr>
+
+        <!-- FORM 3: Large Form via POST -->
+        <div>
+            <h3>Form 3: Dynamic Parameter Names (FetchLargeDataFromClient)</h3>
+            <p>Submits to: <code>/FetchLargeDataFromClient</code> via HTTP POST (Uses <code>getParameterNames</code>)</p>
+            <form method="Post" action="FetchLargeDataFromClient">
+                First Name: <input type="text" name="fn" value="John"><br/>
+                Middle Name: <input type="text" name="mn" value="M."><br/>
+                Last Name: <input type="text" name="ln" value="Doe"><br/>
+                Father Name: <input type="text" name="fan" value="Robert"><br/>
+                Mother Name: <input type="text" name="mon" value="Mary"><br/>
+                Brother Name: <input type="text" name="bn" value="James"><br/><br/>
+                <input type="submit" value="Submit Family Info via POST">
+            </form>
+        </div>
+    </body>
+</html>

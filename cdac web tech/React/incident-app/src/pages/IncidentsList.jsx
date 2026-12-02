@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "./redux/AuthSlicer";
 import axios from "axios";
+import api from "./app";
 
 
 export function IncidentsList() {
@@ -19,7 +20,7 @@ export function IncidentsList() {
 
   useEffect(
     function () {
-      axios.get("http://localhost:5000/incident", { withCredentials: true }).then(function (res) {
+      api.get("/incident", { withCredentials: true }).then(function (res) {
         setincident(res.data.incident)
       }).catch(function (err) {
         console.log(err)
@@ -31,7 +32,7 @@ export function IncidentsList() {
   // console.log(formValues);
   async function handleLogout() {
     try {
-      const res = await axios.post("http://localhost:5000/user/logout", {}, { withCredentials: true })
+      const res = await api.post("/user/logout", {}, { withCredentials: true })
       alert(res.data.msg)
       navigate("/loginView")
     } catch (err) {
