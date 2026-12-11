@@ -35,6 +35,16 @@ __pycache__/
 /Web Base Java Programming/netbeans-8.0.2-windows.zip
 /Web Base Java Programming/mysql-connector-j-8.0.32.zip
 /Web Base Java Programming/StudentMangementSys.zip
+/Web Base Java Programming/spring-tools-for-eclipse-5.5.0.RELEASE-e4.42.0-win32.win32.x86_64.zip
+/Web Base Java Programming/sts-5.5.0.RELEASE/
+/Web Base Java Programming/MySpBootPro.zip
+/cdac .net/WebForm.zip
+
+# Eclipse / STS Workspace Metadata
+.metadata/
+
+# NuGet packages
+packages/
 
 # Nested Git repositories (practice clones)
 /cdac web tech/git-github/
@@ -42,3 +52,7 @@ __pycache__/
 # OS / Editor
 .DS_Store
 Thumbs.db
+/Web Base Java Programming/SpringBasic/nbproject/private/
+/Web Base Java Programming/SpringBasic/src/con/
+/Web Base Java Programming/SpringMVC/nbproject/private/
+/Web Base Java Programming/SpringMVC1/nbproject/private/

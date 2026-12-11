@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+		https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="stud1" class="com.spr.day01.Student">  
+		<property name="name" value="Abhay" />
+                <property name="city" value="nagpur" />
+                <property name="marks" value="254" />
+	</bean>
+        <bean id="stud2" class="com.spr.day01.Student" autowire="byType">  
+		<property name="name" value="Aman" />
+                <property name="city" value="mumbai" />
+                <property name="marks" value="254" />
+                <property name="subjects">
+                    <list>
+                        <value>Java</value>
+                        <value>CPP</value>
+                        <value>WPT</value>
+                    </list>
+                </property>
+                
+<!--                <property name="address" ref="add"/>-->
+	</bean>
+        
+        <bean name="add" class="com.spr.day01.Address">
+            <property name="houseNo" value="30-pet"/>
+            <property name="landMark" value="sahaprem appartment, tukarkar house"/>
+            <property name="area" value="vijaya Nagar"/>
+            <property name="city" value="nagpur"/>
+            <property name="pinCode" value="440022"/>
+        </bean>
+
+</beans>

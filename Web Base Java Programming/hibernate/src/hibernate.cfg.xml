@@ -12,3 +12,4 @@
     <mapping class="com.emp.day01.Employee"/>
   </session-factory>
 </hibernate-configuration>
+ 
