@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cookie Authentication Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">Cookie Auth Demo</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" asp-controller="Home" asp-action="Public">Public Page</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="navbar-text text-white me-3">Hello, @User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+            }
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    @RenderBody()
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿@model MiniAmazon.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<h2 class="text-danger mb-3">Delete Product</h2>
+<p>Are you sure you want to delete <strong>@Model.ProductName</strong>?</p>
+
+<div class="card p-3 mb-3 col-md-6">
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath" alt="@Model.ProductName" style="width:120px; height:120px; object-fit:cover;" class="rounded mb-2" />
+    }
+    <p class="mb-1"><strong>Category:</strong> @Model.Category</p>
+    <p class="mb-1"><strong>Price:</strong> ₹@Model.Price.ToString("N2")</p>
+    <p class="mb-0"><strong>Quantity:</strong> @Model.Quantity</p>
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.ProductId" method="post">
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

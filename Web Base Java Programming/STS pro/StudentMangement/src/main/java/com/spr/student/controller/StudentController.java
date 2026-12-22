@@ -2,9 +2,9 @@ package com.spr.student.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,12 +13,17 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import com.spr.student.model.Student;
 import com.spr.student.service.StudentService;
 
+import jakarta.validation.Valid;
+
 @Controller
 @RequestMapping("/student")
 public class StudentController {
 
-	@Autowired
-	StudentService studentService;
+	private final StudentService studentService;
+
+	public StudentController(StudentService studentService) {
+		this.studentService = studentService;
+	}
 	
 	@RequestMapping("/")
 	public String getAllStudents(Model model) {
@@ -29,13 +34,18 @@ public class StudentController {
 	}
 	
 	@RequestMapping("/new")
-	public String registerStudent() {
+	public String registerStudent(Model model) {
+		Student student=new Student();
+		model.addAttribute("student", student);
 		return "studentRegister";
 	}
 	
 	@RequestMapping(path="/save",method=RequestMethod.POST)
-	public String saveStudent(@ModelAttribute Student student) {
+	public String saveStudent(@Valid @ModelAttribute Student student,BindingResult result) {
         System.out.println(student);
+        if(result.hasErrors()) {
+        	return "studentRegister";
+        }
         studentService.saveStudent(student);
         return "redirect:/student/";
 	}

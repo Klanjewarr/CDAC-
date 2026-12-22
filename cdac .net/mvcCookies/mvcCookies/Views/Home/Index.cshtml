@@ -1,0 +1,32 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+   <div>
+       <h1>Welcome Back</h1>
+   </div>
+    <div>
+        <form>
+            <div>
+                <label for="user">User Name:</label>
+                <input id="user" type="text" />
+            </div>
+            <div>
+                <label for="pass">Password:</label>
+                <input id="pass" type="password" />
+            </div>
+            <button type="submit">Login</button>
+    
+            @Html.Partial("_MyInfo")
+        </form>
+    </div>
+</body>
+</html>

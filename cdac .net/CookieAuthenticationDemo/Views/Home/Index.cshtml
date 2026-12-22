@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Welcome to Dashboard</h2>
+<p>You are authenticated using a cookie.</p>
+<ul>
+    <li><strong>User:</strong> @User.Identity?.Name</li>
+    <li><strong>Authenticated:</strong> @User.Identity?.IsAuthenticated</li>
+    <li><strong>Role:</strong> @User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</li>
+</ul>
+<a asp-action="AdminOnly" class="btn btn-success">Open Admin-only Page</a>

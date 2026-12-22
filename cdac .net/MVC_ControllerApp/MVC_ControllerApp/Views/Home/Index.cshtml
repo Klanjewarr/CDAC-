@@ -1,0 +1,139 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        p {
+            color: #555555;
+            font-size: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Danger/Action Button */
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: background-color 0.2s;
+        }
+
+            button:hover {
+                background-color: #b02a37;
+            }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid #eeeeee;
+            padding-top: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+
+            input[type="text"]:focus,
+            input[type="password"]:focus {
+                outline: none;
+                border-color: #0d6efd;
+            }
+
+        /* Submit Button */
+        input[type="submit"] {
+            padding: 12px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background-color 0.2s;
+        }
+
+            input[type="submit"]:hover {
+                background-color: #0b5ed7;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome MVC</h1>
+        <p>helo my friends i am the king</p>
+
+        <button type="button">KILL</button>
+
+        <form action="~/Home/Index" method="post">
+            <label>Enter Your Name</label>
+            <input type="text" name="txtName" placeholder="Your name" />
+
+            <label>Password</label>
+            <input type="password" name="pass" placeholder="Enter password" />
+
+            <input type="submit" name="btn" value="Submit" />
+        </form>
+    </div>
+</body>
+</html>
+</html>

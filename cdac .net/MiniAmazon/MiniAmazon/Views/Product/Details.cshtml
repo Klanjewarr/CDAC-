@@ -1,0 +1,26 @@
+﻿@model MiniAmazon.Models.Product
+
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="row mt-4">
+    <div class="col-md-5 mb-3">
+        <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "/images/placeholder.jpg" : Model.ImagePath)"
+             class="img-fluid rounded shadow-sm"
+             alt="@Model.ProductName" />
+    </div>
+    <div class="col-md-7">
+        <h2>@Model.ProductName</h2>
+        <span class="badge bg-secondary mb-2">@Model.Category</span>
+        <h3 class="text-success mt-2">₹@Model.Price.ToString("N2")</h3>
+        <p class="mt-3">@Model.Description</p>
+        <p class="fw-semibold @(Model.Quantity > 0 ? "text-success" : "text-danger")">
+            Available Quantity: @Model.Quantity
+        </p>
+
+        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary mt-2">
+            ← Back to Products
+        </a>
+    </div>
+</div>

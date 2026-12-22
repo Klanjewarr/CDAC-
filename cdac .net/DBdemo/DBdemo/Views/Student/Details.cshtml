@@ -1,0 +1,40 @@
+@model DBdemo.Models.Student
+
+@{
+    ViewBag.Title = "Student Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Student Details</h4>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.StudentId)</dt>
+                    <dd class="col-sm-8">@Model.StudentId</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.StudentName)</dt>
+                    <dd class="col-sm-8">@Model.StudentName</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Email)</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Mobile)</dt>
+                    <dd class="col-sm-8">@Model.Mobile</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Course)</dt>
+                    <dd class="col-sm-8">@Model.Course</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Gender)</dt>
+                    <dd class="col-sm-8">@Model.Gender</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                @Html.ActionLink("Edit", "Edit", new { id = Model.StudentId }, new { @class = "btn btn-warning" })
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+</div>

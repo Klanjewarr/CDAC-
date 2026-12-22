@@ -1,4 +1,6 @@
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <!doctype html>
 <html lang="en">
     <head>
@@ -40,26 +42,25 @@
             <h1 class="text-center">Student Registration</h1>
         </div>
         <div class="container">
-            <form method="Post" action="/student/save">
-             <div class="mb-3">
-                    <label for="exampleInputEmail1" class="form-label">Id</label>
-                    <input type="text" name="id" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <form:form method="Post" action="/student/save" modelAttribute="student">
+                <div class="mb-3">
+                    <form:label path="name" for="exampleInputEmail1" class="form-label">Name</form:label>
+                    <form:input path="name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"/>
+                    <form:errors path="name" cssStyle="color:red"/>
                 </div>
                 <div class="mb-3">
-                    <label for="exampleInputEmail1" class="form-label">Name</label>
-                    <input type="text" name="name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    <form:label path="email" for="exampleInputEmail1" class="form-label">Email</form:label>
+                    <form:input path="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"/>
+                    <form:errors path="email" cssStyle="color:red"/>
                 </div>
                 <div class="mb-3">
-                    <label for="exampleInputEmail1" class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                </div>
-                <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label">City</label>
-                    <input type="text" name="city" class="form-control" id="exampleInputPassword1">
+                    <form:label path="city" for="exampleInputPassword1" class="form-label">City</form:label>
+                    <form:input path="city" class="form-control" id="exampleInputPassword1"/>
+                    <form:errors path="city" cssStyle="color:red"/>
                 </div>
 
                 <button type="submit" class="btn btn-primary">Register</button>
-            </form>
+            </form:form>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     </body>

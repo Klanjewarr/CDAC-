@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-danger mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="AdminProduct" asp-action="Index">MiniAmazon Admin</a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" asp-controller="AdminProduct" asp-action="Index">Manage Products</a>
+                <a class="nav-link" asp-controller="AdminProduct" asp-action="Add">Add Product</a>
+            </div>
+            <a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

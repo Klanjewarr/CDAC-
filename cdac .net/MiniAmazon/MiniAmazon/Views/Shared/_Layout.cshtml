@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MiniAmazon</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MiniAmazon.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-warning" asp-controller="Product" asp-action="Index">
+                    MiniAmazon
+                </a>
+
+                <div class="navbar-nav me-auto">
+                    <a class="nav-link" asp-controller="Product" asp-action="Index">All</a>
+                    <a class="nav-link" asp-controller="Product" asp-action="Index" asp-route-category="Electronics">Electronics</a>
+                    <a class="nav-link" asp-controller="Product" asp-action="Index" asp-route-category="Books">Books</a>
+                    <a class="nav-link" asp-controller="Product" asp-action="Index" asp-route-category="Fashion">Fashion</a>
+                    <a class="nav-link text-warning" asp-controller="AdminProduct" asp-action="Index">Admin</a>
+                </div>
+
+                <form class="d-flex me-3" asp-controller="Product" asp-action="Index" method="get">
+                    <input class="form-control me-2" type="search" name="query" placeholder="Search products..." />
+                    <button class="btn btn-warning" type="submit">Search</button>
+                </form>
+
+                @if (Context.Session.GetString("Role") == null)
+                {
+                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Login">Login</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Logout">Logout</a>
+                }
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - MiniAmazon - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
