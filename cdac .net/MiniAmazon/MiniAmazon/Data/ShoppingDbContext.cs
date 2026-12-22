@@ -12,4 +12,5 @@ public class ShoppingDbContext : DbContext
 
     // Maps to the SQL Server table named "Products"
     public DbSet<Product> Products { get; set; }
+    public DbSet<User> Users { get; set; }   // <-- add this line
 }

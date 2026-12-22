@@ -48,10 +48,48 @@ packages/
 
 # Nested Git repositories (practice clones)
 /cdac web tech/git-github/
+/cdac web tech/project1/My work/Manware-s-AI-Learning-Toolkit/
+
+# Archives & large binary artifacts (prevent bloat on daily auto-push)
+*.zip
+*.7z
+*.tar.gz
+*.iso
+*.bak
+*.mdf
+*.ldf
+
+# Source maps (generated/vendor CSS & JS maps)
+*.map
+
+# Logs & temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+logs/
+
+# Secrets & certificates
+*.pem
+*.key
+*.pfx
+*.p12
+.env.*
+!.env.example
+
+# Additional IDE / Tooling metadata (Eclipse, STS, IntelliJ, VS Code)
+.settings/
+.project
+.classpath
+.factorypath
+.idea/
+*.iml
+.vscode/
 
 # OS / Editor
 .DS_Store
 Thumbs.db
+desktop.ini
 /Web Base Java Programming/SpringBasic/nbproject/private/
 /Web Base Java Programming/SpringBasic/src/con/
 /Web Base Java Programming/SpringMVC/nbproject/private/
