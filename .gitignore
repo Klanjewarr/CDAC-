@@ -76,6 +76,8 @@ logs/
 *.p12
 .env.*
 !.env.example
+application-local.properties
+Web.local.config
 
 # Additional IDE / Tooling metadata (Eclipse, STS, IntelliJ, VS Code)
 .settings/
