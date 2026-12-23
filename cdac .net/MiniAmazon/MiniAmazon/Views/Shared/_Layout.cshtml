@@ -30,13 +30,18 @@
                     <button class="btn btn-warning" type="submit">Search</button>
                 </form>
 
-                @if (Context.Session.GetString("Role") == null)
+                @if (User.IsInRole("Admin"))
                 {
-                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Login">Login</a>
+                    <a class="nav-link text-warning" asp-controller="AdminProduct" asp-action="Index">Admin</a>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="text-light me-2 small">Hi, @User.Identity.Name</span>
+                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Logout">Logout</a>
                 }
                 else
                 {
-                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Logout">Logout</a>
+                    <a class="btn btn-outline-warning btn-sm" asp-controller="Account" asp-action="Login">Login</a>
                 }
         </nav>
     </header>

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MiniAmazon.Data;
 using MiniAmazon.Filters;
 
@@ -16,8 +17,8 @@ public class ProductController : Controller
     }
 
     // URL: /products  (and "/" via default route)
-    [HttpGet("/")]
-    [HttpGet("")]
+    [AllowAnonymous]
+    [Route("products")]
     public IActionResult Index(string? category, string? query)
     {
         // Only ACTIVE products for users (Assignment Section 3)

@@ -2,11 +2,12 @@
 using MiniAmazon.Data;
 using MiniAmazon.Models;
 using MiniAmazon.Filters;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace MiniAmazon.Controllers;
 
-[RoleAuthorize("Admin")]
+[Authorize(Roles = "Admin")]
 [Route("admin/products")]
 public class AdminProductController : Controller
 {

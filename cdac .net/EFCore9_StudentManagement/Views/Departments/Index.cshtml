@@ -1,0 +1,17 @@
+@model IEnumerable<Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Departments</h2>
+    <a asp-action="Create" class="btn btn-primary">Add Department</a>
+</div>
+<table class="table table-bordered">
+    <thead class="table-dark"><tr><th>ID</th><th>Department Name</th></tr></thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr><td>@d.DepartmentId</td><td>@d.DepartmentName</td></tr>
+    }
+    </tbody>
+</table>
