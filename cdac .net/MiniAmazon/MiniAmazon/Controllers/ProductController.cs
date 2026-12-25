@@ -5,7 +5,7 @@ using MiniAmazon.Filters;
 
 namespace MiniAmazon.Controllers;
 
-//[RoleAuthorize("Customer", "Admin")]
+[AllowAnonymous]
 [Route("products")]
 public class ProductController : Controller
 {
@@ -16,9 +16,9 @@ public class ProductController : Controller
         _context = context;
     }
 
-    // URL: /products  (and "/" via default route)
-    [AllowAnonymous]
-    [Route("products")]
+    // URL: / and /products
+    [HttpGet("/")]
+    [HttpGet("")]
     public IActionResult Index(string? category, string? query)
     {
         // Only ACTIVE products for users (Assignment Section 3)
