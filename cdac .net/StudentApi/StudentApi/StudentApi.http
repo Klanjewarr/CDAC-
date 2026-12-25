@@ -1,0 +1,22 @@
+@StudentApi_HostAddress = http://localhost:5099
+
+GET {{StudentApi_HostAddress}}/api/student
+Accept: application/json
+
+###
+GET {{StudentApi_HostAddress}}/api/student/departments
+
+### Use a departmentId from the previous request. This saves a new row.
+POST {{StudentApi_HostAddress}}/api/student
+Content-Type: application/json
+
+{
+  "name": "Asha Patil",
+  "age": 22,
+  "email": "asha@example.com",
+  "fees": 25000,
+  "departmentId": 1
+}
+
+### Replace 1 with the studentId returned by POST
+GET {{StudentApi_HostAddress}}/api/student/1
