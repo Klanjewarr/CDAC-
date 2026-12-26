@@ -1,0 +1,86 @@
+USE [Kanchan26_DB]
+GO
+ALTER TABLE [dbo].[Users] DROP CONSTRAINT [DF__Users__Role__3D2915A8]
+GO
+ALTER TABLE [dbo].[Products] DROP CONSTRAINT [DF__Products__IsActi__30C33EC3]
+GO
+/****** Object:  Index [UQ__Users__A9D105344F91D756]    Script Date: 26-12-2026 09:10:29 ******/
+ALTER TABLE [dbo].[Users] DROP CONSTRAINT [UQ__Users__A9D105344F91D756]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 26-12-2026 09:10:29 ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Users]') AND type in (N'U'))
+DROP TABLE [dbo].[Users]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 26-12-2026 09:10:29 ******/
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Products]') AND type in (N'U'))
+DROP TABLE [dbo].[Products]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 26-12-2026 09:10:29 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[ProductId] [int] IDENTITY(1,1) NOT NULL,
+	[ProductName] [nvarchar](100) NOT NULL,
+	[Category] [nvarchar](50) NOT NULL,
+	[Description] [nvarchar](max) NOT NULL,
+	[Price] [decimal](10, 2) NOT NULL,
+	[ImagePath] [nvarchar](255) NULL,
+	[Quantity] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 26-12-2026 09:10:29 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserId] [int] IDENTITY(1,1) NOT NULL,
+	[FullName] [nvarchar](100) NOT NULL,
+	[Email] [nvarchar](150) NOT NULL,
+	[PasswordHash] [nvarchar](255) NOT NULL,
+	[Role] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON 
+GO
+INSERT [dbo].[Products] ([ProductId], [ProductName], [Category], [Description], [Price], [ImagePath], [Quantity], [IsActive]) VALUES (1, N'Wireless Headphones', N'Electronics', N'Over-ear headphones with a built-in microphone.', CAST(1499.00 AS Decimal(10, 2)), N'/images/headphones.jpg', 18, 1)
+GO
+INSERT [dbo].[Products] ([ProductId], [ProductName], [Category], [Description], [Price], [ImagePath], [Quantity], [IsActive]) VALUES (2, N'Java Programming', N'Books', N'Practice Java with examples and short exercises.', CAST(499.00 AS Decimal(10, 2)), N'/images/book.jpg', 32, 1)
+GO
+INSERT [dbo].[Products] ([ProductId], [ProductName], [Category], [Description], [Price], [ImagePath], [Quantity], [IsActive]) VALUES (3, N'Running Shoes', N'Fashion', N'Lightweight trainers with breathable mesh uppers.', CAST(1999.00 AS Decimal(10, 2)), N'/images/shoes.jpg', 12, 1)
+GO
+INSERT [dbo].[Products] ([ProductId], [ProductName], [Category], [Description], [Price], [ImagePath], [Quantity], [IsActive]) VALUES (4, N'Water Bottle', N'Home', N'Reusable one-litre bottle with a screw cap.', CAST(349.00 AS Decimal(10, 2)), N'/images/bottel.jpg', 40, 1)
+GO
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+GO
+INSERT [dbo].[Users] ([UserId], [FullName], [Email], [PasswordHash], [Role]) VALUES (1, N'admin', N'admin@miniamazon.com', N'AQAAAAIAAYagAAAAEH8tOQkFzv37vex+b+ATnvcVYA/yPig8fu4nUdbQwKAS8IetVCzue7w2L0yfXKH6sA==', N'Admin')
+GO
+INSERT [dbo].[Users] ([UserId], [FullName], [Email], [PasswordHash], [Role]) VALUES (2, N'KANCHANKUMAR LAXMIKANT LANJEWAR', N'kanchankumar200312@gmail.com', N'AQAAAAIAAYagAAAAEGOoQukfNJoXU9q+/wLIw9xwvwRnsG3/ayYhetOuJuf8a3pAk/9Bkx+3b6kEduGAcA==', N'Customer')
+GO
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ__Users__A9D105344F91D756]    Script Date: 26-12-2026 09:10:29 ******/
+ALTER TABLE [dbo].[Users] ADD UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Products] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ('Customer') FOR [Role]
+GO

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Campus</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <header><nav>
+        <a class="brand" href="/">Campus</a>
+        <a href="/">Dashboard</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a href="/departments">Departments</a>
+        }
+        <form asp-controller="Account" asp-action="Logout" method="post"><button class="plain">Sign out</button></form>
+    </nav></header>
+}
+@RenderBody()
+</body>
+</html>

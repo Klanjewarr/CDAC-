@@ -37,7 +37,7 @@ public class StudentController : ControllerBase
     public async Task<IActionResult> GetDepartments()
     {
         return Ok(await _context.Departments.OrderBy(d => d.DepartmentId)
-            .Select(d => new { d.DepartmentId, d.DepartmentName }).ToListAsync());
+            .Select(d => new { d.DepartmentId, d.DepartmentName, StudentCount = d.Students.Count }).ToListAsync());
     }
 
     [HttpPost]

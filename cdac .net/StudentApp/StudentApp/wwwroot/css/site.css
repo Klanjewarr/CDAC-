@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#153632;font:16px/1.5 "Segoe UI",sans-serif}
+main,nav{width:min(1100px,92%);margin:auto}
+main{margin:36px auto 60px}
+header,.panel,.directory,.login{background:white;border:1px solid #dce5df}
+nav,.bar,.stats,.pair{display:flex;align-items:center;gap:24px}
+nav{height:76px}nav form{margin-left:auto}
+a{color:#146859;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.brand{font:bold 29px Georgia;color:inherit;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";background:#efba60;clip-path:polygon(50% 0,100% 25%,100% 38%,0 38%,0 25%,50% 0,10% 38%,10% 90%,0 90%,0 100%,100% 100%,100% 90%,90% 90%,90% 38%,75% 38%,75% 90%,58% 90%,58% 38%,42% 38%,42% 90%,25% 90%,25% 38%);width:30px;height:30px}
+h1,h2{font:normal 40px/1.15 Georgia;margin:0;letter-spacing:-1px}h2{font-size:28px}
+p,small{color:#576f6b}small{display:block}
+.login,.panel,.hero,.directory{border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #123a3007}
+.login{display:grid;grid-template-columns:1fr 1fr;max-width:950px;margin: max(4vh,calc(50vh - 280px)) auto}
+aside,.hero{background:#124c46 url(/campus.svg) no-repeat right bottom;background-size:auto 100%;color:#fffaf0;padding:36px}
+aside{background-size:100% auto;padding:48px}
+aside h2{font-size:48px;margin-top:52px}
+.login form{padding:65px 12%}.login small{text-align:center;margin-top:22px}
+label{display:block;font-weight:600;margin:19px 0 6px;font-size:14px}
+input,select,button,.button{font:inherit;border-radius:9px;padding:11px 15px}
+input,select{width:100%;background:white;color:inherit;border:1px solid #c8d5d2;min-width:0}
+:focus-visible{outline:3px solid #dc9b34;outline-offset:2px}
+button,.button{display:inline-block;border:0;background:#116658;color:white;font-weight:600;cursor:pointer}
+button:hover,.button:hover{background:#094a3e;text-decoration:none}
+form button{margin-top:26px;width:100%}.plain{margin:0;color:#165347;background:#edf4f1}.plain:hover{color:white}
+.hero{margin-bottom:26px}.stats{margin-top:34px;gap:5%;color:#c5e2dc;font-size:14px}
+strong{display:block;color:white;font-size:28px;font-weight:600}
+.bar{padding:24px;flex-wrap:wrap;gap:16px}.bar input{margin-left:auto;max-width:310px;font-size:15px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+th,td{padding:14px 24px;border-top:1px solid #e4eae7}th{font-size:13px;color:#526761;background:#f7faf8}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td span{color:#185e54;background:#eaf5ef;padding:5px 12px;border-radius:18px;font-size:14px}
+.panel{max-width:580px;padding:36px}.panel h1{margin-top:18px}.pair>div{flex:1;min-width:0}
+.validation-summary-errors{color:#a32924}#empty{text-align:center}p[role=status]{color:#116658}
+@media(max-width:850px){.hero{background-size:36% auto}.login{display:block;max-width:480px}aside{padding:26px;background-size:160px auto}aside h2{display:none}.login form{padding:36px 8%}.bar h2{width:100%}.bar input{flex:1;margin:0}}
+@media(max-width:650px){.hero{background-size:134px auto;background-position:top right;padding:20px}.stats{margin-top:50px;font-size:12px;justify-content:space-between;gap:4px}strong{font-size:19px}h1{font-size:32px}nav{gap:12px;font-size:14px}.brand{font-size:22px}.plain,.button{padding:10px}.bar,.panel{padding:18px}.bar input{min-width:100%}td,th{padding:12px}}
+.departments{max-width:800px}
+.departments article,.new-department{padding:20px 24px;border-top:1px solid #e4eae7}
+.departments article{position:relative;overflow-wrap:anywhere}
+.departments article b{display:block;padding-right:100px}
+.new-department{display:flex;gap:12px;align-items:end;flex-wrap:wrap;background:#f7faf8}
+.new-department div{flex:1;min-width:min(240px,100%)}
+.new-department label,.new-department button{margin-top:0}
+.departments section>p{padding:0 24px}
+.departments summary,.departments [role=alert]{color:#a32924}
+.departments summary{position:absolute;right:24px;top:21px;cursor:pointer}
+.departments details button{background:#a32924;margin-top:12px}
+.departments input[type=checkbox]{width:auto}
+@media(max-width:550px){header nav{flex-wrap:wrap;height:auto;padding:12px 0}header nav .brand{width:100%}}

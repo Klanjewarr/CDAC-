@@ -1,4 +1,6 @@
 using EntityFramework.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +20,19 @@ if (string.IsNullOrWhiteSpace(connection))
 
 builder.Services.AddDbContext<TestDBContext>(options => options.UseSqlServer(connection));
 
+// Validate the portal's signed session using the same local data protection keys.
+builder.Services.AddDataProtection().SetApplicationName("Campus.StudentPortal");
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "StudentApp.Session";
+        options.SlidingExpiration = false;
+    });
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("DepartmentAdmin", policy => policy.RequireRole("Admin")
+        .RequireAssertion(ctx => ctx.Resource is HttpContext http &&
+            http.Request.Headers["X-Campus-Request"] == "StudentApp")));
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -32,6 +47,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

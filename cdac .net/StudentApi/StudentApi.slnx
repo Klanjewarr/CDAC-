@@ -1,4 +1,3 @@
 <Solution>
-  <Project Path="../EntityFramework/EntityFramework/EntityFramework.csproj" />
   <Project Path="StudentApi/StudentApi.csproj" />
 </Solution>

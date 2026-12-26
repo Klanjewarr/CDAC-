@@ -1,0 +1,50 @@
+@model Department[]
+@{ ViewData["Title"] = "Departments"; }
+<main class="departments">
+    <section class="directory">
+        <div class="bar"><h1>Departments</h1></div>
+        <form class="new-department" asp-action="Create" method="post">
+            <div>
+                <label for="name">New department name</label>
+                <input id="name" name="name" maxlength="60" required pattern=".*\S.*" placeholder="e.g. Data Science" />
+            </div>
+            <button>Create department</button>
+        </form>
+        @if (TempData["Saved"] is string saved) { <p role="status">@saved</p> }
+        @if (TempData["Error"] is string error) { <p role="alert">@error</p> }
+        @if (Model.Length == 0) { <p>No departments yet.</p> }
+        @foreach (var dept in Model)
+        {
+            <article>
+                <b>@dept.DepartmentName</b>
+                <small>@dept.StudentCount @(dept.StudentCount == 1 ? "student" : "students")</small>
+                <details>
+                    <summary>Remove</summary>
+                    @if (dept.StudentCount > 0 && Model.Length == 1)
+                    {
+                        <p>Create another department first so these students can transfer.</p>
+                    }
+                    else
+                    {
+                        <form asp-action="Remove" asp-route-id="@dept.DepartmentId" method="post">
+                            @if (dept.StudentCount > 0)
+                            {
+                                <label for="move-@dept.DepartmentId">Transfer all students to</label>
+                                <select id="move-@dept.DepartmentId" name="moveTo" required>
+                                    <option value="">Choose a department</option>
+                                    @foreach (var target in Model.Where(d => d.DepartmentId != dept.DepartmentId))
+                                    {
+                                        <option value="@target.DepartmentId">@target.DepartmentName</option>
+                                    }
+                                </select>
+                            }
+                            <label><input type="checkbox" name="confirmed" value="true" required />
+                                Permanently remove @dept.DepartmentName</label>
+                            <button>@(dept.StudentCount > 0 ? "Transfer students and remove" : "Confirm removal")</button>
+                        </form>
+                    }
+                </details>
+            </article>
+        }
+    </section>
+</main>

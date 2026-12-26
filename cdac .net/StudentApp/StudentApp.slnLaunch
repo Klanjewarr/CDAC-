@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Student portal",
+    "Projects": [
+      {
+        "Path": "..\\StudentApi\\StudentApi\\StudentApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "StudentApp\\StudentApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

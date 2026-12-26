@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile | HMS</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header><span>+</span> Hospital Management System</header>
+<main class="wide">
+    <h1>My profile</h1>
+    <p th:unless="${patient}">No profile found. Please contact the hospital.</p>
+    <dl th:if="${patient}">
+        <dt>Patient ID</dt><dd th:text="${patient.pacientID}"></dd>
+        <dt>Full name</dt><dd th:text="${patient.name}"></dd>
+        <dt>Email</dt><dd th:text="${patient.auth.email}"></dd>
+        <dt>Mobile</dt><dd th:text="${patient.auth.mobileNo}"></dd>
+        <dt>Age (years)</dt><dd th:text="${patient.age}"></dd>
+        <dt>Weight (kg)</dt><dd th:text="${patient.weight}"></dd>
+        <dt>Blood group</dt><dd th:text="${patient.bloodgroup}"></dd>
+    </dl>
+    <form th:action="@{/logout}" method="post">
+        <button>Sign out</button>
+    </form>
+</main>
+</body>
+</html>

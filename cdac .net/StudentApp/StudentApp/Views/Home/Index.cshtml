@@ -1,0 +1,47 @@
+@model Dashboard
+@{
+    ViewData["Title"] = "Dashboard";
+    var names = Model.Departments.ToDictionary(d => d.DepartmentId, d => d.DepartmentName);
+}
+<main>
+    <section class="hero">
+        <h1>Dashboard</h1>
+        <div class="stats">
+            <div>Students<strong>@Model.Students.Length</strong></div>
+            <div>Departments<strong>@Model.Departments.Length</strong></div>
+            <div>Total fees<strong>@Model.Money(Model.Students.Sum(s => s.Fees))</strong></div>
+        </div>
+    </section>
+    @if (TempData["Saved"] is string message) { <p role="status">@message</p> }
+    <section class="directory">
+        <div class="bar">
+            <h2>Student directory</h2>
+            <input type="search" aria-label="Search students" placeholder="Search name, email or department" />
+            <a class="button" href="/students/new">+ Add student</a>
+        </div>
+        <div class="scroll">
+            <table>
+                <thead><tr><th>Student</th><th>Department</th><th>Age</th><th>Fees</th></tr></thead>
+                <tbody>
+                @foreach (var s in Model.Students)
+                {
+                    <tr>
+                        <td><b>@s.Name</b><small>@s.Email</small></td>
+                        <td><span>@names.GetValueOrDefault(s.DepartmentId, "Unknown")</span></td>
+                        <td>@s.Age</td><td>@Model.Money(s.Fees)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p id="empty" hidden="@(Model.Students.Length > 0)">No students found.</p>
+    </section>
+</main>
+<script>
+const rows = [...document.querySelectorAll("tbody tr")];
+document.querySelector("input[type=search]").addEventListener("input", event => {
+    const term = event.target.value.trim().toLowerCase();
+    for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(term);
+    document.querySelector("#empty").hidden = rows.some(row => !row.hidden);
+});
+</script>

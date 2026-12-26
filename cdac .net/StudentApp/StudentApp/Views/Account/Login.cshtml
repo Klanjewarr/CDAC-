@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Sign in"; }
+<main class="login">
+    <aside><div class="brand">Campus</div><h2>Student portal</h2></aside>
+    <form asp-action="Login" method="post">
+        <h1>Welcome back</h1>
+        <p>Sign in to your student dashboard.</p>
+        <div asp-validation-summary="ModelOnly"></div>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required />
+        <button>Sign in →</button>
+        <environment include="Development"><small>Demo login &nbsp; <b>admin</b> / <b>Campus@@26</b></small></environment>
+    </form>
+</main>
